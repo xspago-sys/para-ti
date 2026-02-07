@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>14 Februarie ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family: Arial;
+  overflow:hidden;
+}
+
+.card{
+  background:white;
+  width:360px;
+  padding:20px;
+  border-radius:30px;
+  text-align:center;
+  box-shadow:0 25px 50px rgba(0,0,0,0.35);
+  z-index:2;
+  animation: appear 1s ease;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:scale(0.8)}
+  to{opacity:1;transform:scale(1)}
+}
+
+.bear{
+  width:180px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+.heart-pulse{
+  font-size:32px;
+  animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.3)}
+  100%{transform:scale(1)}
+}
+
+button{
+  margin-top:15px;
+  padding:10px 25px;
+  border:none;
+  border-radius:20px;
+  background:#ff4d6d;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+input{
+  padding:8px;
+  border-radius:10px;
+  border:1px solid #ccc;
+}
+
+/* scrisoarea scrollable direct în HTML */
+.envelope{
+  display:none;
+  margin-top:20px;
+  background:#fff0f5;
+  padding:15px;
+  border-radius:15px;
+  animation: open 1s ease;
+  max-height:300px; /* înălțimea vizibilă */
+  overflow-y:auto;  /* scroll vertical activ */
+}
+
+/* scroll frumos */
+.envelope::-webkit-scrollbar {
+  width: 8px;
+}
+
+.envelope::-webkit-scrollbar-thumb {
+  background-color: #ff4d6d;
+  border-radius: 4px;
+}
+
+@keyframes open{
+  from{transform:scaleY(0);opacity:0}
+  to{transform:scaleY(1);opacity:1}
+}
+
+/* inimioare fundal */
+.flying-heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:24px;
+  animation: fly linear forwards;
+  z-index:1;
+}
+
+@keyframes fly{
+  to{
+    transform: translateY(-110vh);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <img class="bear" src="https://www.toyland.md/upfiles/gallery/img53996_1.jpg" alt="ursulet">
+  <div class="heart-pulse">❤️</div>
+
+  <h2> 🌹te felicit cu 🌹14 Februarie🌹</h2>
+
+  <p>Introdu data:</p>
+  <input type="date" id="date"><br>
+
+  <button onclick="openEnvelope()">Vrei să deschizi? 💌</button>
+
+  <div class="envelope" id="envelope">
+    <h3>💖 Pentru tine 💖</h3>
+    <p>
+      🌹 14 februarie 🌹– Ziua Îndrăgostiților 🌹<br>
+      Este ziua care simbolizează iubirea și curajul de a ne exprima sentimentele. De aceea am decis să le exprim și eu, ca un semn de respect 🤍<br><br>
+
+      Nu m-am așteptat niciodată că voi fi îndrăgostit, dar așa sunt sentimentele… n-ai ce face.<br><br>
+
+      💭 Prima zi când te-am văzut, nu mi-am dat seama cât de ușor pot să mă îndrăgostesc. Am mai avut astfel de sentimente prin clasa a 7‑a, când eram copil și nu înțelegeam ce înseamnă iubirea. Au fost conflicte, ne-am despărțit, iar de atunci nu am mai căutat pe nimeni…<br>
+      Până când te-am văzut pe tine. Parcă ai fost ceva ce demult îmi doream 💫<br><br>
+
+      Nu sunt cel mai perfect… sincer, uneori mă uit în oglindă și mă sperii singur 😆<br>
+      Totuși, sunt curios 🤔 ce ai găsit tu la mine, de ai încercat să-mi oferi măcar puțină iubire din partea ta.<br><br>
+
+      Poate nu sunt eu persoana care ți-ai dorit-o…<br>
+      Nu știu cum să am grijă de o fată, nu știu să fac ce fac alții.<br>
+      Dacă cineva îmi spune că sunt „tormoz”, înțeleg — așa sunt eu.<br>
+      💔 Eu iubesc o singură dată și pentru mult timp.<br><br>
+
+      Nu am mulți bani, de aceea nu pot oferi ce pot oferi alți băieți unei fete…<br>
+      Dar pentru mine tu vei fi ceva deosebit 🌹<br>
+      Îți voi păstra cadoul mic pe care mi l-ai oferit sub husă la telefon 📱, ca un semn de respect și amintire 🤍<br><br>
+
+      Recunosc că nu pot oferi ce ofer alți băieți — nu am experiență, asta sunt eu.<br>
+      Iar ție îți doresc să-ți găsești o persoană ca mine, care iubește cu adevărat poate eu voi acela poate nu cine stie ❤️<br><br>
+
+      🌹 Te felicit cu 14 februarie sa ti ca te iubesc enorm 🌹<br>
+      Ziua în care îți arăți iubirea și sentimentele ❤️
+    </p>
+  </div>
+</div>
+
+<script>
+let heartsStarted = false;
+
+function openEnvelope(){
+  let d = document.getElementById("date").value;
+  let correctDate = "2025-10-28"; // data corectă
+
+  if(d === ""){
+    alert("Pune data mai întâi ❤️");
+    return;
+  }
+
+  if(d !== correctDate){
+    alert("❌ Data nu este corectă 💔");
+    return;
+  }
+
+  document.getElementById("envelope").style.display = "block";
+
+  if(!heartsStarted){
+    heartsStarted = true;
+    setInterval(createHeart, 300);
+  }
+}
+
+function createHeart(){
+  let heart = document.createElement("div");
+  heart.className = "flying-heart";
+  heart.innerText = "❤️";
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.animationDuration = (3 + Math.random()*3) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),6000);
+}
+</script>
+
+</body>
+</html>
